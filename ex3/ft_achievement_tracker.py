@@ -1,12 +1,12 @@
 def comparaison(player1: set[str], name1: str,
-            player2: set[str], name2: str) -> None:
+                player2: set[str], name2: str) -> None:
     common = player1.intersection(player2)
     print(f"{name1} vs {name2} common: {common}")
     print(f"{name1} unique: {player1.difference(player2)}")
     print(f"{name2} unique: {player2.difference(player1)}")
 
 
-def analytics(alice: set[str], bob: set[str], charlie: set[str])-> None:
+def analytics(alice: set[str], bob: set[str], charlie: set[str]) -> None:
     all_unique = alice.union(bob).union(charlie)
     print("\n=== Achievements analytics ===\n"
           f"All unique achievements: {all_unique}\n"
@@ -23,7 +23,7 @@ def analytics(alice: set[str], bob: set[str], charlie: set[str])-> None:
 
 def main() -> None:
     alice_achievements = {'first_kill', 'level_10', 'treasure_hunter',
-                         'speed_demon'}
+                          'speed_demon'}
     bob_achievements = {'first_kill', 'level_10', 'boss_slayer', 'collector'}
     charlie_achievements = {'level_10', 'treasure_hunter',
                             'boss_slayer', 'speed_demon', 'perfectionist'}

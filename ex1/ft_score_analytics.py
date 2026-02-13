@@ -5,6 +5,8 @@ def check_arg(data: list[str]) -> bool:
     try:
         for argv in data:
             int(argv)
+            if int(argv) > sys.maxsize:
+                return False
         return True
     except ValueError:
         return False
@@ -23,7 +25,7 @@ if (__name__) == "__main__":
         print(f"Scores processed: {scores}")
         print(f"Total players: {len(scores)}")
         print(f"Total score: {sum(scores)}")
-        print(f"Average score: {sum(scores)/len(scores)}")
+        print(f"Average score: {sum(scores)/len(scores):.2f}")
         print(f"High score: {max(scores)}")
         print(f"Low score: {min(scores)}")
         print(f"Score range: {max(scores)-min(scores)}")

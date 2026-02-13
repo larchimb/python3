@@ -3,18 +3,17 @@ import sys
 
 
 def parse_coordinate(data: str) -> None:
-        try:
-            x, y, z = [int(element) for element in data.split(",")]
-            coords = (x, y, z)
-            print(f"Parsing coordinates :\"{data}\"\n"
-                  f"Parsed position: {coords}")
-            calculate_distance((0, 0, 0), coords)
-            unpack_tuple(coords)
-        except ValueError as e:
-            print(f"Error parsing coordonates: {e}\n"
+    try:
+        x, y, z = [int(element) for element in data.split(",")]
+        coords = (x, y, z)
+        print(f"Parsing coordinates :\"{data}\"\n"
+              f"Parsed position: {coords}")
+        calculate_distance((0, 0, 0), coords)
+        unpack_tuple(coords)
+    except ValueError as e:
+        print(f"Error parsing coordonates: {e}\n"
               f"Error details - Type: ValueError, Args : (\"{e}\"),")
-            return
-
+        return
 
 
 def create_position(x: str, y: str, z: str) -> None:
@@ -44,7 +43,7 @@ def unpack_tuple(data: tuple[int, int, int]) -> None:
           f"Coordinates: X={x}, Y={y}, Z={z}")
 
 
-def main():
+def main() -> None:
     print("=== Game Coordinate System ===\n")
     if len(sys.argv) == 2:
         parse_coordinate(sys.argv[1])
@@ -52,6 +51,7 @@ def main():
         create_position(sys.argv[1], sys.argv[2], sys.argv[3])
     else:
         print("You need to enter 3 integers or \"number1,number2,number3\"")
+
 
 if __name__ == "__main__":
     main()
